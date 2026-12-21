@@ -119,8 +119,8 @@ jobs:
           docker compose config -q
           docker compose up -d --build
           docker compose run --rm web alembic upgrade head
-          docker compose restart web
           docker compose exec -T web python -m app.scripts.seed_demo
+          docker compose restart web
           for attempt in {1..30}; do
             if curl -fsS http://localhost/health; then break; fi
             if [ "$attempt" = 30 ]; then exit 1; fi
@@ -131,7 +131,7 @@ jobs:
           curl -fsS -H 'X-Requested-With: XMLHttpRequest' -H 'Content-Type: application/json' \
             -d "{\"email\":\"${ADMIN_EMAIL}\",\"password\":\"${ADMIN_PASSWORD}\"}" \
             http://localhost/api/v1/auth/login \
-            | python -c 'import json,sys; body=json.load(sys.stdin); assert body.get("access_token"); assert body.get("refresh_token") is None'
+            | python -c 'import json,sys; body=json.load(sys.stdin); assert body.get("access"); assert "refresh" not in body; assert "refresh_token" not in body; assert body.get("tenant_slug") == "demo"'
       - name: Show logs after failure
         if: failure()
         run: docker compose logs --no-color

@@ -74,6 +74,7 @@ docker compose up -d
 
 log "Alembic-миграции"
 docker compose exec -T web alembic upgrade head
+docker compose exec -T web python -m app.scripts.seed_demo
 
 # ── 5. Дальнейшие шаги ───────────────────────────────────────────────────
 cat <<'EOF'

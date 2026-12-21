@@ -12,12 +12,12 @@
 sudo bash deploy/install.sh
 ```
 
-Скрипт устанавливает Docker при отсутствии, копирует код в `/opt/domovoy-max`, создаёт `.env` со случайными секретами, собирает стек и применяет миграции. Перед запуском на общем сервере проверьте скрипт и адаптируйте каталог установки.
+Скрипт устанавливает Docker при отсутствии, копирует код в `/opt/domovoy-max`, создаёт `.env` со случайными секретами, собирает стек, применяет миграции и создаёт demo tenant. Перед запуском на общем сервере проверьте скрипт и адаптируйте каталог установки.
 
 После установки:
 
 1. Задайте внешний `PLATFORM_BASE_URL`.
-2. Примените `docker compose exec -T web alembic upgrade head`.
+2. Проверьте `docker compose exec -T web alembic current` и наличие demo tenant.
 3. Временно задайте `SEED_SUPERADMIN_EMAIL` и `SEED_SUPERADMIN_PASSWORD`, выполните `docker compose restart web`.
 4. Войдите в админку, смените пароль и включите 2FA.
 5. Удалите `SEED_SUPERADMIN_*` из `.env` и перезапустите web.
