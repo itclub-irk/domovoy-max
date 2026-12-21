@@ -12,7 +12,7 @@ alembic>=1.13,<2
 psycopg[binary]>=3.2,<4
 apscheduler>=3.10,<4
 redis>=5.2,<6
-maxapi==1.2.4
+maxapi==1.2.5
 pyyaml>=6,<7
 cryptography>=51.0.1,<52
 pyjwt>=2.9,<3
