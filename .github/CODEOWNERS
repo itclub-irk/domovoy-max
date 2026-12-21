@@ -1,0 +1,10 @@
+* @vovikoszeon
+
+/.github/ @vovikoszeon
+/backend/app/config.py @vovikoszeon
+/backend/app/crypto.py @vovikoszeon
+/backend/app/api/v1/auth.py @vovikoszeon
+/backend/app/api/v1/deps.py @vovikoszeon
+/backend/app/services/auth_cookies.py @vovikoszeon
+/deploy/ @vovikoszeon
+/docker-compose.yml @vovikoszeon

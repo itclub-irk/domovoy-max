@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Сообщить об уязвимости приватно
+    url: https://github.com/itclub-irk/domovoy-max/security/advisories/new
+    about: Не публикуйте неисправленную уязвимость в Issues
+  - name: Правила IT Club Irkutsk
+    url: https://github.com/itclub-irk/community
+    about: Сообщество и кодекс поведения

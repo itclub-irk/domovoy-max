@@ -1,0 +1,56 @@
+# Секреты и окружение
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+**/.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+*secret*
+*secret*.*
+storage_state.json
+users.caddy
+
+# Данные и эксплуатационные артефакты
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+*.log
+*.bak
+*.tmp
+exports/
+backups/
+logs/
+dump/
+dist/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node
+node_modules/
+.npm/
+
+# Локальные инструменты
+.vscode/
+.idea/
+.claude/
+.gstack/
+.DS_Store
+Thumbs.db
+~$*

@@ -1,0 +1,68 @@
+# Демонстрационный справочник экстренных служб.
+# Замените неактивные контакты на номера своего региона и УК.
+
+contacts:
+  - code: POLICE_102
+    name: Полиция
+    phone: "102"
+    active: true
+  - code: AMBULANCE_103
+    name: Скорая помощь
+    phone: "103"
+    active: true
+  - code: FIRE_101
+    name: Пожарная служба
+    phone: "101"
+    active: true
+  - code: GAS_104
+    name: Аварийная газовая служба
+    phone: "104"
+    active: true
+  - code: EMERGENCY_112
+    name: Единый номер экстренных служб
+    phone: "112"
+    active: true
+  - code: EDDS
+    name: ЕДДС муниципалитета
+    phone: "pending"
+    active: false
+  - code: ADS_UK
+    name: Аварийно-диспетчерская служба УК
+    phone: "pending"
+    active: false
+
+topics:
+  - name: Нарушение тишины
+    priority: 50
+    cooldown_seconds: 600
+    time_window: null
+    response_template: |
+      Нарушение тишины:
+      Полиция — 102
+      ЕДДС — {contact:EDDS}
+    triggers:
+      - phrase: "громкая музыка"
+        match_mode: substring
+      - phrase: "шумят соседи"
+        match_mode: substring
+      - phrase: "громко играет музыка"
+        match_mode: substring
+
+  - name: Коммунальная авария
+    priority: 100
+    cooldown_seconds: 600
+    time_window: null
+    response_template: |
+      Коммунальная авария:
+      АДС УК — {contact:ADS_UK}
+      ЕДДС — {contact:EDDS}
+      Единый номер экстренных служб — 112
+    triggers:
+      - phrase: "прорвало трубу"
+        match_mode: substring
+      - phrase: "затопило квартиру"
+        match_mode: substring
+      - phrase: "нет электричества"
+        match_mode: substring
+      - phrase: "застрял лифт"
+        match_mode: substring

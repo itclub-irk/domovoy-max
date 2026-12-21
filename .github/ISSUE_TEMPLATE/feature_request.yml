@@ -1,0 +1,30 @@
+name: Предложение функции
+description: Опишите задачу и ожидаемую ценность изменения
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу нужно решить?
+      description: Опишите сценарий пользователя, а не только желаемую реализацию
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предлагаемое поведение
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Влияние
+      description: Затрагивает ли изменение tenant isolation, RBAC, БД, MAX API, deployment или совместимость?
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Проверка данных
+      options:
+        - label: В предложении нет секретов, персональных и конфиденциальных данных
+          required: true

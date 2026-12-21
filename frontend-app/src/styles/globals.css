@@ -1,0 +1,67 @@
+@import "@fontsource/ibm-plex-sans/300.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/300.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  zoom: 1.15;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-feature-settings: "tnum" 1, "ss01" 1;
+  min-width: 1120px;
+}
+
+::selection {
+  background-color: #3e6042;
+  color: #e8e3d6;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #aea691; }
+::-webkit-scrollbar-thumb:hover { background: #797261; }
+
+@layer utilities {
+  .mono-label {
+    @apply font-mono text-11.5 tracking-[0.04em] text-ink-3;
+  }
+  .mono-cap {
+    @apply font-mono text-10 tracking-[0.14em] uppercase text-ink-3 font-medium;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* censure bar — единый блок для всех страниц словаря */
+.censor-bar {
+  display: inline-block;
+  height: 15px;
+  background-color: theme(colors.censor);
+  border-radius: 2px;
+  opacity: 0.92;
+  flex: none;
+}
+
+/* Простая фоновая анимация появления секций (соответствует прототипу) */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-fade-up      { animation: fade-up 380ms cubic-bezier(.4,0,.2,1) both; }
+.anim-fade-up.d-1  { animation-delay: 60ms; }
+.anim-fade-up.d-2  { animation-delay: 120ms; }
+.anim-fade-up.d-3  { animation-delay: 180ms; }
+.anim-fade-up.d-4  { animation-delay: 240ms; }
